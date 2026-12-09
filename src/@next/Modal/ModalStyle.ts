@@ -1,9 +1,30 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import * as Breakpoints from '../utilities/breakpoints';
 import { borderRadius8 } from '../utilities/borderRadius';
 import { Neutral } from '../utilities/colors';
 import { space16, space24 } from '../utilities/spacing';
 import { ModalProps } from './Modal';
+
+const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
+
+const fadeIn = keyframes`
+  from {
+    opacity: 0;
+  }
+`;
+
+const scaleIn = keyframes`
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+`;
+
+const slideUp = keyframes`
+  from {
+    transform: translateY(100%);
+  }
+`;
 
 export const StyledModalWrapper = styled.div<
   Pick<ModalProps, 'zIndexOverride'>
@@ -17,6 +38,7 @@ export const StyledModalWrapper = styled.div<
   justify-content: center;
   overflow: hidden;
   z-index: ${props => props.zIndexOverride};
+  animation: ${fadeIn} 200ms ${easeOut};
 `;
 
 export const StyledModalContainer = styled.div`
@@ -37,6 +59,7 @@ export const StyledModalContainer = styled.div`
   height: fit-content;
   max-height: calc(100vh - 96px);
   overflow: hidden;
+  animation: ${scaleIn} 200ms ${easeOut};
 
   @media (max-width: ${Breakpoints.large}) {
     position: fixed;
@@ -45,6 +68,11 @@ export const StyledModalContainer = styled.div`
     max-width: none;
     max-height: calc(100vh - 70px);
     border-radius: 0;
+    animation: ${slideUp} 300ms ${easeOut};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: ${fadeIn} 200ms ${easeOut};
   }
 `;
 
