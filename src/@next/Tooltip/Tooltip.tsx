@@ -21,6 +21,7 @@ import {
   StyledTooltip,
   StyledTooltipArrow,
   StyledTooltipContainer,
+  tooltipFadeMs,
 } from './TooltipStyle';
 import classNames from 'classnames';
 
@@ -310,7 +311,7 @@ export const Tooltip = ({
       timeoutRef.current = setTimeout(() => {
         setIsActive(false);
         setAnimate(false);
-      }, 370); // animation is 400ms, make this slightly lower to prevent visual glitch
+      }, tooltipFadeMs - 30);
     }, timeout);
   };
 

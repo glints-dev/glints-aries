@@ -9,6 +9,8 @@ const verticalMargin = `${verticalBuffer}px`;
 const arrowSize = '6px';
 const nonCentralArrowMargin = `${nonCenterArrowSpace}px`;
 const background = Neutral.B18;
+const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
+export const tooltipFadeMs = 150;
 
 export const StyledTooltipContainer = styled.div`
   display: inline-block;
@@ -131,9 +133,9 @@ export const StyledTooltip = styled.div<{ zIndex?: number }>`
     bottom: ${nonCentralArrowMargin};
   }
 
-  animation: fade-in-tooltip 400ms ease-in forwards;
+  animation: fade-in-tooltip ${tooltipFadeMs}ms ${easeOut} forwards;
   &.closed-animation {
-    animation: fade-out-tooltip 400ms ease-out forwards;
+    animation: fade-out-tooltip ${tooltipFadeMs}ms ${easeOut} forwards;
   }
   animation-fill-mode: forwards;
 
