@@ -11,6 +11,13 @@ export const SIZES: { [s: string]: number } = {
   default: 500,
 };
 
+const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
+
+const transition = (isOpen: boolean, ...properties: string[]) => {
+  const duration = isOpen ? '250ms' : '150ms';
+  return properties.map(p => `${p} ${duration} ${easeOut}`).join(', ');
+};
+
 interface InnerProps extends Omit<Props, 'isVisible'> {
   isOpen: boolean;
 }
@@ -33,9 +40,7 @@ export const ModalContainer = styled.div<InnerProps>`
     if (!removeAnimation) {
       return `
         opacity: ${isOpen ? '1' : '0'};
-        transform: ${isOpen ? 'scale(1)' : 'scale(0.98)'};
-        transform-origin: center;
-        transition: ${isOpen ? 'all .2s ease-in' : 'all .15s ease-out'};
+        transition: ${transition(isOpen, 'opacity', 'visibility')};
       `;
     }
   }}
@@ -210,7 +215,11 @@ export const ModalContentArea = styled.div<InnerProps>`
             ? 'matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)'
             : 'matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 30, 0, 1)'
         };
-        transition: ${isOpen ? 'all .25s ease-in' : 'all .25s ease-out'};
+        transition: ${transition(isOpen, 'opacity', 'transform')};
+
+        @media (prefers-reduced-motion: reduce) {
+          transform: none;
+        }
       `;
     }
   }}
