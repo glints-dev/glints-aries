@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PopoverStyleProvider } from '../Popover/PopoverStyles';
 import { ModalProps } from './Modal';
 import { ModalContext, ShowModalProps } from './ModalContext';
 
@@ -13,7 +14,7 @@ export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <ModalContext.Provider value={modalContextValue}>
-      {children}
+      <PopoverStyleProvider>{children}</PopoverStyleProvider>
     </ModalContext.Provider>
   );
 };

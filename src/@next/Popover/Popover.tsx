@@ -4,13 +4,13 @@ import {
   PopoverProps as PolarisPopoverProps,
   PopoverPublicAPI,
 } from 'polaris-glints';
-import { StyledPopover } from './PopoverStyle';
+import { PopoverStyles } from './PopoverStyles';
 export type PopoverProps = PolarisPopoverProps;
 const PopoverComponent = React.forwardRef<PopoverPublicAPI, PopoverProps>(
   function Popoever(props: PopoverProps, ref) {
     return (
       <>
-        <StyledPopover />
+        <PopoverStyles />
         <PolarisPopover ref={ref} {...props} />
       </>
     );
