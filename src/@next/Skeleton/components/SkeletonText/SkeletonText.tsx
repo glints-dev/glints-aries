@@ -17,7 +17,10 @@ export const SkeletonText = ({ className, rows = 4 }: SkeletonTextProps) => {
   const defaultVariant = 'body1';
 
   const renderRows = () => {
-    const rowsToArray = typeof rows === 'number' ? [...Array(rows)] : rows;
+    const rowsToArray: Row[] =
+      typeof rows === 'number'
+        ? Array.from({ length: rows }, () => ({}))
+        : rows;
 
     return rowsToArray.map((row, index) => {
       return (
@@ -31,7 +34,7 @@ export const SkeletonText = ({ className, rows = 4 }: SkeletonTextProps) => {
   };
 
   return (
-    <SkeletonTextContainer className={className}>
+    <SkeletonTextContainer as="ul" className={className}>
       {renderRows()}
     </SkeletonTextContainer>
   );

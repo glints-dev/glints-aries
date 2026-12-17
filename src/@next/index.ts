@@ -99,6 +99,7 @@ export type {
   SkeletonTextProps,
 } from './Skeleton';
 export {
+  SkeletonGroup,
   SkeletonImageCircle,
   SkeletonImageSquare,
   SkeletonText,

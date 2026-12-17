@@ -22,6 +22,29 @@ import { GlintsContainer } from 'glints-aries';
 </GlintsContainer>;
 ```
 
+### Grouping loading placeholders
+
+Use one `SkeletonGroup` per loading region. The outermost group sweeps a single
+highlight across all rows and images. Standalone placeholders animate on their
+own. Both stay still when the user prefers reduced motion.
+
+```jsx
+import {
+  SkeletonGroup,
+  SkeletonImageCircle,
+  SkeletonText,
+} from 'glints-aries/es/@next';
+
+<SkeletonGroup>
+  <SkeletonImageCircle size="48px" />
+  <SkeletonText rows={3} />
+</SkeletonGroup>;
+```
+
+Keep labels, controls and artwork outside the group. Its `::after` layer
+lightens pixels darker than `Neutral.B95`, so use a white or similarly light
+surface and keep placeholders below `z-index: 1`.
+
 ### Demo
 
 [http://aries.glints.design/](http://aries.glints.design/)
