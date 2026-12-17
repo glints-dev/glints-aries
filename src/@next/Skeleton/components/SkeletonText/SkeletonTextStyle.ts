@@ -2,8 +2,9 @@ import styled, { css, FlattenSimpleInterpolation } from 'styled-components';
 
 import * as Breakpoints from '../../../utilities/breakpoints';
 import { Variant as TypographyVariant } from '../../../Typography';
+import { Neutral } from '../../../utilities/colors';
 import { space4 } from '../../../utilities/spacing';
-import { SkeletonShimmer } from '../../SkeletonStyle';
+import { SkeletonGroup } from '../../SkeletonStyle';
 
 interface StyledSkeletonTextProps {
   width?: string;
@@ -124,10 +125,10 @@ export const StyledSkeletonText = styled.li<StyledSkeletonTextProps>`
   ${props => variantHeightMapping[props.variant]}
   width: ${props => props.width};
 
-  ${SkeletonShimmer}
+  background-color: ${Neutral.B85};
 `;
 
-export const SkeletonTextContainer = styled.ul`
+export const SkeletonTextContainer = styled(SkeletonGroup)`
   list-style: none;
   width: 100%;
 

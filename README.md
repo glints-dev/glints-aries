@@ -22,6 +22,9 @@ import { GlintsContainer } from 'glints-aries';
 </GlintsContainer>;
 ```
 
+Wrap placeholders in `SkeletonGroup` from `glints-aries/es/@next` for one shared
+shimmer. Use a light background and keep labels and controls outside the group.
+
 ### Demo
 
 [http://aries.glints.design/](http://aries.glints.design/)

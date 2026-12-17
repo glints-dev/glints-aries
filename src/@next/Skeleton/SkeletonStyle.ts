@@ -1,22 +1,38 @@
+import styled, { keyframes } from 'styled-components';
+
 import { Neutral } from '../utilities/colors';
 
-export const SkeletonShimmer = `
-background: linear-gradient(
-  110.76deg,
-  ${Neutral.B95} 36.01%,
-  rgba(217, 217, 217, 0.24) 47.36%,
-  ${Neutral.B95} 57.51%
-);
-background-size: 400% 100%;
-  animation: skeleton-shimmer 1.5s linear infinite;
+const sweep = keyframes`
+  from { transform: translateX(-75%); }
+  to { transform: translateX(75%); }
+`;
 
-  @keyframes skeleton-shimmer {
-    0% {
-      background-position: 100% 50%;
-    }
+export const SkeletonGroup = styled.div`
+  background-color: ${Neutral.B100};
 
-    100% {
-      background-position: 0 50%;
+  @media (prefers-reduced-motion: no-preference) {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent 25%,
+        ${Neutral.B95} 50%,
+        transparent 75%
+      );
+      mix-blend-mode: lighten;
+      animation: ${sweep} 1.5s linear infinite;
     }
+  }
+
+  & &::after {
+    content: none;
   }
 `;
