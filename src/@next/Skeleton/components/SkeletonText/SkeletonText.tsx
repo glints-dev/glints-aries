@@ -13,29 +13,17 @@ export interface SkeletonTextProps {
 }
 
 export const SkeletonText = ({ className, rows = 4 }: SkeletonTextProps) => {
-  const defaultWidth = '100%';
-  const defaultVariant = 'body1';
-
-  const renderRows = () => {
-    const rowsToArray: Row[] =
-      typeof rows === 'number'
-        ? Array.from({ length: rows }, () => ({}))
-        : rows;
-
-    return rowsToArray.map((row, index) => {
-      return (
-        <StyledSkeletonText
-          key={`skeleton-text-${index}`}
-          width={row?.width || defaultWidth}
-          variant={row?.variant || defaultVariant}
-        />
-      );
-    });
-  };
+  const lines = typeof rows === 'number' ? Array<Row>(rows).fill({}) : rows;
 
   return (
     <SkeletonTextContainer as="ul" className={className}>
-      {renderRows()}
+      {lines.map((row, index) => (
+        <StyledSkeletonText
+          key={`skeleton-text-${index}`}
+          width={row?.width || '100%'}
+          variant={row?.variant || 'body1'}
+        />
+      ))}
     </SkeletonTextContainer>
   );
 };

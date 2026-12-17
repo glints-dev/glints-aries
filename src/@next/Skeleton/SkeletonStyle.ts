@@ -34,6 +34,5 @@ export const SkeletonGroup = styled.div`
 
   & &::after {
     content: none;
-    animation: none;
   }
 `;
