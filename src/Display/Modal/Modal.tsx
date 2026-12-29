@@ -166,8 +166,8 @@ export const Modal: FC<Props> = ({
           isOpen={isVisible}
           removeAnimation={removeAnimation}
           size={size}
-          ref={modalContentAreaRef}
           {...restProps}
+          ref={modalContentAreaRef}
         >
           {!hideHeader && (
             <ModalHeader className="modal-header">
