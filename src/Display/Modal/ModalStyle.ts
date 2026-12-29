@@ -40,7 +40,11 @@ export const ModalContainer = styled.div<InnerProps>`
     if (!removeAnimation) {
       return `
         opacity: ${isOpen ? '1' : '0'};
-        transition: ${transition(isOpen, 'opacity', 'visibility')};
+        transition: ${
+          isOpen
+            ? transition(true, 'opacity')
+            : transition(false, 'opacity', 'visibility')
+        };
       `;
     }
   }}
