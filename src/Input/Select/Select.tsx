@@ -362,7 +362,6 @@ const Select: React.FC<Props> & {
         small={small}
       >
         <SelectInput
-          ref={selectInputRef}
           type="text"
           placeholder={removeFloatingLabel && label}
           role="combobox"
@@ -382,6 +381,7 @@ const Select: React.FC<Props> & {
           readOnly={disableTyping}
           autoFocus={defaultOpen}
           {...defaultProps}
+          ref={selectInputRef}
         />
         {!removeFloatingLabel && (
           <SelectLabel

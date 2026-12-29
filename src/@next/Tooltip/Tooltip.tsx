@@ -318,11 +318,11 @@ export const Tooltip = ({
   return (
     <>
       <StyledTooltipContainer
-        ref={elRef}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onClick={handleClick}
         {...props}
+        ref={elRef}
       >
         {children}
       </StyledTooltipContainer>
